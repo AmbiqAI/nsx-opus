@@ -1,0 +1,59 @@
+schema_version: 1
+
+module:
+  name: nsx-opus
+  type: runtime
+  version: "0.1.0"
+
+support:
+  ambiqsuite: true
+  zephyr: false
+
+summary: NSX wrapper around a vendored Opus 1.4 encoder port for embedded speech/audio compression.
+
+capabilities:
+  - audio
+  - codecs
+  - opus
+  - compression
+
+use_cases:
+  - speech uplink encoding
+  - low-bitrate audio transport
+  - microphone streaming
+
+agent_keywords:
+  - opus
+  - audio
+  - codec
+  - voip
+  - speech
+  - encoder
+  - compression
+
+build:
+  cmake:
+    package: nsx_opus
+    targets:
+      - nsx::opus
+
+depends:
+  required: []
+  optional: []
+
+compatibility:
+  boards:
+    - "*"
+  socs:
+    - apollo3
+    - apollo3p
+    - apollo4l
+    - apollo4p
+    - apollo330P
+    - apollo510
+    - apollo510b
+    - apollo510L
+  toolchains:
+    - arm-none-eabi-gcc
+    - armclang
+    - atfe
